@@ -1,0 +1,38 @@
+[project]
+name = "closing-package-reconciler-local"
+version = "0.1.0"
+description = "Local deterministic cross-document closing-package reconciliation harness."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=1.4.2",
+    "fastapi>=0.124.0",
+    "jinja2>=3.1.6",
+    "pydantic>=2.12.5",
+    "rich>=14.2.0",
+    "typer>=0.20.0",
+    "uvicorn>=0.38.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.1",
+    "ruff>=0.15.13",
+]
+
+[project.scripts]
+closing-reconciler = "closing_package_reconciler_local.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.0,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
